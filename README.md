@@ -1,4 +1,4 @@
-# NavStarGPS.us — Open-Source GNSS Ecosystem
+# NavStarGPS.us — Open-Source Ecosystem
 
 End-to-end L1 C/A GPS & WAAS/SBAS receiver built on the **BeagleV-Fire** (Microchip PolarFire SoC FPGA + RISC-V).
 
