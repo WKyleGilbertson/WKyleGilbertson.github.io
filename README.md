@@ -2,7 +2,7 @@
 Central director to the various repositories
 
 The following repos are involved
-[L1IFCape](https://git.navstargps.us/L1IFCape) [L1IFGW](https://openbeagle.org/KG/L1IFGW) [rx](https://github.com/WKyleGilbertson/rx)
+[L1IFCape](https://git.navstargps.us/L1IFCape) [L1IFGW](https://openbeagle.org/KG/L1IFGW) [rx](https://git.navstargps.us/rx)
 # NavStarGPS.us Repositories
 
 * **[L1IFCape](https://github.com/WKyleGilbertson/L1IFCape)** — KiCad hardware design & BOM for the Maxim 2769 BeagleV-Fire Cape
