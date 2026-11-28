@@ -1,0 +1,8 @@
+---
+---
+@import "{{ site.theme }}";
+
+/* Hide the redundant auto-generated Primer site-title link above README H1 */
+.markdown-body > h1:first-child {
+  display: none;
+}
