@@ -9,6 +9,38 @@ End-to-end L1 C/A GPS & WAAS/SBAS receiver built on the **BeagleV-Fire** (Microc
 | **SPC Kernel Driver (`spc`)** | Linux kernel top-half IRQ harvester, `/dev/spc` UAPI & GEM0 TSU 1PPS discipline | [git.navstargps.us/spc](https://git.navstargps.us/spc) | [github.com/WKyleGilbertson/spc](https://github.com/WKyleGilbertson/spc) |
 | **L1IF Receiver (`rx`)** | Hard-RT C tracking daemon (`l1iftrkd`) & DO-229E C++ navigation engine (`rxsh`) | [git.navstargps.us/rx](https://git.navstargps.us/rx) | [github.com/WKyleGilbertson/rx](https://github.com/WKyleGilbertson/rx) |
 
+```
+[ L1 Antenna ]  1575.42 MHz (GPS L1 C/A + WAAS/SBAS)
+      |
+      v
++------------------------------------------------------------------+
+| 1. L1IFCape (KiCad Hardware)                                     |
+|    MAX2769 RF -> 16.368 MHz I/Q | MAX31343 RTC | 24CS256 EEPROM  |
++------------------------+------------------------------------+----+
+                         | 16.368 MHz Baseband                | I2C
+                         v                                    |
++----------------------------------------------------+        |
+| 2. L1IFGW (PolarFire SoC FPGA Gateware - Verilog)  |        |
+|    spc.v (8-ch Correlator/1PPS) | 16K FFT | Snap   |        |
++--------------------+-----------------------+-------+        |
+                     | APB + 1 kHz MS_IRQ    | UIO            |
+                     v                       |                |
++-----------------------------------+        |                |
+| 3. spc (Linux Kernel Driver - C)  |        |                |
+|    spc.ko (/dev/spc) + GEM0 PTP --+--------+--> ptp4l/phc2sys
++--------------------+--------------+        |                |
+                     | read/ioctl            | mmap           |
+                     v                       v                v
++------------------------------------------------------------------+
+| 4. rx (Receiver Software Stack - Pure C + C++17)                 |
+|    l1iftrkd (1 kHz RT C) <== SPSC SHM ==> rxsh (FFT/Nav/WAAS/EKF)|
++--------------------------------------------+---------------------+
+                                             |
+             +-------------------------------+------------------+
+             v                               v                  v
+     Ncurses 3-Page TUI            UDP 16368/16369/16367     1PPS /
+     (Ch / PVT / SkyMap)           (JSON / 1kHz Raw / C2)  adjtimex()
+```
 ---
 
 ### Licensing & Commercial Integration
